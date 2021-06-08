@@ -12,7 +12,7 @@ bazel --help
 
 If this command doesn't work, check if your PATH has the `~/.local/bin` path and if `java` is properly installed.
 
-## Build the whole Tesorflow
+## Build the whole Tensorflow
 * With GCC 8.3
 ```
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
