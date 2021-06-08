@@ -18,12 +18,12 @@ If this command doesn't work, check if your PATH has the `~/.local/bin` path and
 ./configure
 ```
 
-* With GCC 8.3
+* Compiling with GCC 8.3
 ```
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ```
 
-* With GCC 10.3:
+* Compiling with GCC 10.3:
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
