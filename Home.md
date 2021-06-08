@@ -1,14 +1,31 @@
+## Install Bazel in your home
+
+```
+wget https://oplab9.parqtec.unicamp.br/pub/ppc64el/bazel/ubuntu_18.04/bazel_bin_ppc64le_3.7.2 -O bazel
+mv bazel ~/.local/bin/
+```
+
+Check if the bazel is working:
+```
+bazel --help
+```
+
+If this command doesn't work, check if your PATH has the `~/.local/bin` path and if `java` is properly installed.
+
 ## Running the Convolution Test Benchmark
 ### Compiling
 
 * With GCC 10.3:
 ```
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a bazel test --jobs 8 --test_output=all --cache_test_results=no //tensorflow/core/kernels:eigen_benchmark_cpu_test
+CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
+bazel test --jobs 8 --test_output=all --cache_test_results=no \
+//tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
 * With GCC 8.3 (ltcden2-lp1)
 ```
-bazel test --jobs 8 --test_output=all --cache_test_results=no //tensorflow/core/kernels:eigen_benchmark_cpu_test
+bazel test --jobs 8 --test_output=all --cache_test_results=no \
+//tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
 ### Running
