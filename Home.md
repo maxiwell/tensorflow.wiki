@@ -28,15 +28,15 @@ bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ### Performance Benchmark
 **Compiling**
 
-* With GCC 10.3:
+* With GCC 8.3 (ltcden2-lp1)
 ```
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-* With GCC 8.3 (ltcden2-lp1)
+* With GCC 10.3:
 ```
+CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
