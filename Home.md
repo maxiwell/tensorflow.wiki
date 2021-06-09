@@ -23,7 +23,8 @@ pip3 install -U --user Cython
 pip3 install -U --user pip numpy wheel keras_preprocessing
 ln -s /usr/bin/python3 ~/.local/bin/python
 ```
-* Compiling with AT compilers:
+* Compiling with AT:
+
 Prepend CC, CXX, and some additional libs before `bazel` command, e.g:
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
