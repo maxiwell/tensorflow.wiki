@@ -20,7 +20,7 @@ If this command doesn't work, check if your PATH has the `~/.local/bin` path and
 * Python requirements:
 ```
 pip3 install -U --user Cython
-pip3 install -U --user pip numpy wheel
+pip3 install -U --user pip numpy wheel keras_preprocessing
 ln -s /usr/bin/python3 ~/.local/bin/python
 ```
 
