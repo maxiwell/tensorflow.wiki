@@ -21,6 +21,7 @@ If this command doesn't work, check if your PATH has the `~/.local/bin` path and
 ```
 pip3 install -U --user Cython
 pip3 install -U --user pip numpy wheel
+ln -s /usr/bin/python3 ~/.local/bin/python
 ```
 
 * Compiling with GCC 8.3
