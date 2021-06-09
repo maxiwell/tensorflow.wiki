@@ -2,7 +2,7 @@
 
 ```
 wget https://oplab9.parqtec.unicamp.br/pub/ppc64el/bazel/ubuntu_18.04/bazel_bin_ppc64le_3.7.2 -O bazel
-mv bazel ~/.local/bin/
+chmod +x bazel && mv bazel ~/.local/bin/
 ```
 
 Check if the bazel is working:
