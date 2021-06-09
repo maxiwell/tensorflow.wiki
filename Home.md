@@ -17,6 +17,11 @@ If this command doesn't work, check if your PATH has the `~/.local/bin` path and
 ```
 ./configure
 ```
+* Python requirements:
+```
+pip3 install -U --user Cython
+pip3 install -U --user pip numpy wheel
+```
 
 * Compiling with GCC 8.3
 ```
@@ -57,3 +62,6 @@ bazel test --jobs 8 --test_output=all --cache_test_results=no \
 bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_spatial_convolutions_test
 ```
+
+## References:
+* https://www.tensorflow.org/install/source
