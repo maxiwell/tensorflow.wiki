@@ -23,15 +23,15 @@ pip3 install -U --user Cython
 pip3 install -U --user pip numpy wheel keras_preprocessing
 ln -s /usr/bin/python3 ~/.local/bin/python
 ```
-
-* Compiling with GCC 8.3
+* Compiling with AT compilers:
+Prepend CC, CXX, and some additional libs before `bazel` command, e.g:
 ```
+CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ```
 
-* Compiling with GCC 10.3:
+* Compiling:
 ```
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ```
 
@@ -39,13 +39,13 @@ bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ### Performance Benchmark
 **Compiling**
 
-* With GCC 8.3 (ltcden2-lp1)
+* With GCC from the system:
 ```
 bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-* With GCC 10.3:
+* With AT14.0 (GCC 10.3):
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel test --jobs 8 --test_output=all --cache_test_results=no \
