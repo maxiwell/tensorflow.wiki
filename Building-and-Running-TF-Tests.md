@@ -65,12 +65,5 @@ bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_spatial_convolutions_test
 ```
 
-## Update the Eigen code insde TF
-
-After building the TF code, bazel will generate some symlinks. The Eigen code is cloned inside `bazel-tensorflow/external/eigen_archive/`, where `bazel-tensorflow` is a symlink that points to `~/.cache/bazel/` dirs. To update the Eigen code, you can use this command:
-```
-cp -r <path_to_eigen_code>/* <path_to_tf_code>/bazel-tensorflow/external/eigen_archive/
-```
-
 ## References:
 * https://www.tensorflow.org/install/source
