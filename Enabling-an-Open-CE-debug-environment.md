@@ -1,6 +1,6 @@
 ## Initial setup for miniconda and open-ce
 
-I got these steps from Gordun Fossum's cookbook (it's a short version):
+I got these steps from Gordon Fossum's cookbook (it's a short version):
 
 ```bash
 cd $HOME
