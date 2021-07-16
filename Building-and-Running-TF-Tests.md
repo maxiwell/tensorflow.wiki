@@ -65,5 +65,10 @@ bazel test --jobs 8 --test_output=all --cache_test_results=no \
 //tensorflow/core/kernels:eigen_spatial_convolutions_test
 ```
 
+### Update Eigen Code
+
+https://github.com/maxiwell/tensorflow/wiki/Update-Eigen-code-inside-TF-workspace
+
+
 ## References:
 * https://www.tensorflow.org/install/source
