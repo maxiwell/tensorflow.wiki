@@ -1,7 +1,8 @@
 ## Initial setup for miniconda and open-ce
 
 I got these steps from Gordun Fossum cookbook (it's a short version):
-```
+
+```bash
 cd $HOME
 
 # install Miniconda
