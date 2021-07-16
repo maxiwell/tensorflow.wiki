@@ -33,9 +33,7 @@ open-ce-builder build env \
 open-ce always removes the source code and repositories when the build finishes. A good way to access the source code is using the `conda debug` environment, then you can change some files or run unittests. The steps below give us a workspace with TF repository. Jason Furmanek helped me a lot to find these commands.
 
 ```bash
-cd $HOME
-
-cd tensorflow-feedstock/recipe/
+cd $HOME/tensorflow-feedstock/recipe/
 conda debug . -m ../../open-ce/envs/conda_build_config.yaml \
     -m ../config/conda_build_config.yaml  \
     --variants="{'build_type': 'cpu', 'tensorflow_select_version': '1.0'}" \
