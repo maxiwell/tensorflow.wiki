@@ -52,7 +52,7 @@ To run your tests, you might want to start with running the conda_test_runner.sh
 ################################################################################
 
 ```
-Now you can jump to `work` folder and do what you need to do:
+Now you can jump to the `work` folder and do what you need to do:
 ```
 cd /home/maxiwell/miniconda3/conda-bld/debug_1626444904316/work
 ```
