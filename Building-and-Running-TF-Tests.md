@@ -67,6 +67,8 @@ bazel test --jobs 8 --test_output=all --cache_test_results=no \
 
 ### Update Eigen Code
 
+Sometimes, we need to update the Eigen code and build/run the unittest again.
+This page shows where TF put the Eigen code and how to update it. 
 https://github.com/maxiwell/tensorflow/wiki/Update-Eigen-code-inside-TF-workspace
 
 
