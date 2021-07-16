@@ -20,7 +20,7 @@ conda install numpy ninja pyyaml setuptools cmake cffi typing_extensions future 
 conda install -c open-ce open-ce-builder
 git clone http://github.com/open-ce/open-ce
 
-# building command (it will take a long time)
+# building (it will take a long time)
 open-ce-builder build env \
     --conda_build_configs ./open-ce/envs/conda_build_config.yaml \
     --python_versions 3.7 \
