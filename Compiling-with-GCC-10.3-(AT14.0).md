@@ -2,11 +2,13 @@
 
 In progress
 
-# Bugs
+# Issues
 
 ## Seg Fault with mcpu=power10
 
 ## Rellocation Error
 
-## GDB Illegal Instruction
+# Issues Fixed
+
+## GDB Illegal Instruction (FIXED)
  
