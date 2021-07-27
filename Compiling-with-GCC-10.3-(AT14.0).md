@@ -6,7 +6,7 @@ We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
 ### 1. Seg. Fault. with mcpu=power10
 
-We got this issue adding `-mcpu=power10`: 
+We got this issue adding `-mcpu=power10` to build the library `libtensorflow_framework.so` and the unittest `eigen_benchmark_cpu_test`. Tensorflow library is huge, with **551Mb**.
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mcpu=power10' \
 --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
@@ -41,7 +41,7 @@ Program received signal SIGSEGV, Segmentation fault.
 #11 0x00007ffff7f9144c in _dl_start_user () from /opt/at14.0/lib64/ld64.so.2
 ```
 
-With `-mcpu=power8` flag, the unittest runs without any errors even with the AT14.0. So, what happens when `-mcpu=power10` is used?
+With `-mcpu=power8` flag, the unittest runs without any errors even with the AT14.0. Likewise when using `-mcpu=power10 -mno-pcrel` (PC REL is discussed at the end of this section). So, what happens when `-mcpu=power10` is used?
 
 After some time analyzing both binaries (power8 and power10), I realized that power8 binary never calls the destructor `~FileSystemRegistryImpl` (#4 from backtrace log). Then, I added a breakpoint in the `tensorflow/core/platform/env.cc:135` (#5 from backtrace log) to get the exact moment that the wrong path is taken.
 
