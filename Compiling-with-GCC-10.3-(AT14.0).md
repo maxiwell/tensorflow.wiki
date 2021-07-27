@@ -12,7 +12,7 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mc
 --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-The binary is built without errors, but the execution returns Seg. Fault. I ran this binary with GDB to get the backtrace (`displaced-stepping off` is necessary here because at14.0 gdb cannot disassemble all power10 instructions).
+The binary is built without errors, but the execution returns Seg. Fault. I ran this binary with GDB to get the backtrace (`displaced-stepping off` is necessary here because AT14.0 gdb cannot disassemble all power10 instructions).
 ```
 /opt/at14.0/bin/gdb -q --args ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test
 Reading symbols from ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test...
