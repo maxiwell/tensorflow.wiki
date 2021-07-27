@@ -179,9 +179,11 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 --copt='-mno-pcrel' --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-`-mno-pcrel` makes the `r9` have the correct address after the `ld      r9,0(r30)` (like `power8`). 
+`-mno-pcrel` did the address in `r9`  point to the correct address after the `ld      r9,0(r30)` (like `power8`).
 
-The question here is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
+Some questions here:
+* **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
+* **Is the bug in the loader that put a wrong address in `0(r30)`?**
 
 
 ### 2. Relocation Error with ld.gold
