@@ -179,9 +179,9 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 
 `-mno-pcrel` makes the `r9` have the correct address after the `ld      r9,0(r30)` (like `power8`). 
 
-The big question is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
+The question here is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
 
-### Relocation Error with ld.gold
+### 2. Relocation Error with ld.gold
 
 In Progress...
 
