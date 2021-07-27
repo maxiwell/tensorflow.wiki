@@ -1,10 +1,10 @@
 We have found two issues building Tensorflow with GCC 10.3 (AT14.0):
-* Seg. Fault. when runs a unittest with `-mcpu=power10`
-* Fail in the link phase using `ld.gold`
+1. Seg. Fault. when runs a unittest with `-mcpu=power10`
+2. Fail in the link phase using `ld.gold`
 
 We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
-### Seg. Fault. with mcpu=power10
+### 1. Seg. Fault. with mcpu=power10
 
 We got this issue adding `-mcpu=power10`: 
 ```
@@ -57,17 +57,17 @@ power10:
    0x00007ffff5bc3704 <+20>:    stdu    r1,-144(r1)
    0x00007ffff5bc3708 <+24>:    mr      r31,r1
    0x00007ffff5bc370c <+28>:    std     r3,56(r31)
-   0x00007ffff5bc3710 <+32>:    std     r4,48(r31)
+   0x00007ffff5bc3710 <+32>:    std     r4,48(r31)       <- r4 owns 'this' address
    0x00007ffff5bc3714 <+36>:    std     r5,40(r31)
    0x00007ffff5bc3718 <+40>:    std     r6,32(r31)
 => 0x00007ffff5bc371c <+44>:    ld      r9,-28688(r13)
    0x00007ffff5bc3720 <+48>:    std     r9,104(r31)
    0x00007ffff5bc3724 <+52>:    li      r9,0
    0x00007ffff5bc3728 <+56>:    ld      r9,48(r31)
-   0x00007ffff5bc372c <+60>:    addi    r9,r9,8
-   0x00007ffff5bc3730 <+64>:    mr      r3,r9
+   0x00007ffff5bc372c <+60>:    addi    r9,r9,8          <- Add 8 to find the first attribute of the object: file_system_registry_
+   0x00007ffff5bc3730 <+64>:    mr      r3,r9            <- move to first argument
    0x00007ffff5bc3734 <+68>:    bl      0x7ffff63653c0 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
-   0x00007ffff5bc3738 <+72>:    mr      r30,r3
+   0x00007ffff5bc3738 <+72>:    mr      r30,r3          <- return: 24 bytes more than $r3 before call
    0x00007ffff5bc373c <+76>:    ld      r9,0(r30)
    0x00007ffff5bc3740 <+80>:    addi    r9,r9,16
    0x00007ffff5bc3744 <+84>:    ld      r29,0(r9)
@@ -92,7 +92,7 @@ power10:
 
 Power8:
 ```
-   0x00007ffff5a8f5e8 <+0>:     addis   r2,r12,502
+   0x00007ffff5a8f5e8 <+0>:     addis   r2,r12,502    
    0x00007ffff5a8f5ec <+4>:     addi    r2,r2,-30184
    0x00007ffff5a8f5f0 <+8>:     mflr    r0
    0x00007ffff5a8f5f4 <+12>:    std     r0,16(r1)
@@ -103,18 +103,18 @@ Power8:
    0x00007ffff5a8f608 <+32>:    mr      r31,r1
    0x00007ffff5a8f60c <+36>:    std     r2,24(r1)
    0x00007ffff5a8f610 <+40>:    std     r3,56(r31)
-   0x00007ffff5a8f614 <+44>:    std     r4,48(r31)
+   0x00007ffff5a8f614 <+44>:    std     r4,48(r31)         <- r4 owns 'this' address
    0x00007ffff5a8f618 <+48>:    std     r5,40(r31)
    0x00007ffff5a8f61c <+52>:    std     r6,32(r31)
 => 0x00007ffff5a8f620 <+56>:    ld      r9,-28688(r13)
    0x00007ffff5a8f624 <+60>:    std     r9,104(r31)
    0x00007ffff5a8f628 <+64>:    li      r9,0
    0x00007ffff5a8f62c <+68>:    ld      r9,48(r31)
-   0x00007ffff5a8f630 <+72>:    addi    r9,r9,8
-   0x00007ffff5a8f634 <+76>:    mr      r3,r9
+   0x00007ffff5a8f630 <+72>:    addi    r9,r9,8            <- Add 8 to find the first attribute of the object: file_system_registry_
+   0x00007ffff5a8f634 <+76>:    mr      r3,r9              <- move to first argument
    0x00007ffff5a8f638 <+80>:    bl      0x7ffff5f94240 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
    0x00007ffff5a8f63c <+84>:    ld      r2,24(r1)
-   0x00007ffff5a8f640 <+88>:    mr      r30,r3
+   0x00007ffff5a8f640 <+88>:    mr      r30,r3             <- return: 24 bytes more than $r3 before call
    0x00007ffff5a8f644 <+92>:    ld      r9,0(r30)
    0x00007ffff5a8f648 <+96>:    addi    r9,r9,16
    0x00007ffff5a8f64c <+100>:   ld      r29,0(r9)
@@ -168,7 +168,14 @@ Power8:
 0x7ffff79ba4e8 <_ZTVN10tensorflow22FileSystemRegistryImplE+32>: 0xf5a8e878      0x00007fff
 ```
 
+* PC Rel
 
+If we compare both `disas` dump, it's easy to see the lack of `r2` manipulation in `power10`. It happens because `power10` has a feature called `pcrel` that calculates addresses without `r2` help (forgive me for any mistakes about this). So, talking with Tulio about this (from toolchain team), he suggested adding `-mno-pcrel` option, which fixed the Seg. Fault!
+
+```
+CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcpu=power10' \
+--copt='-mno-pcrel' --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
+```
 
 ### Rellocation Error
 
