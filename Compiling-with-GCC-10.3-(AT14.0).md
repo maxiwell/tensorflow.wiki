@@ -12,7 +12,7 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mc
 --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-The binary is built without errors, but the execution return Seg. Fault.
+The binary is built without errors, but the execution returns Seg. Fault.
 ```
 /opt/at14.0/bin/gdb -q --args ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test
 Reading symbols from ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test...
@@ -38,14 +38,9 @@ Program received signal SIGSEGV, Segmentation fault.
 #9  0x00007ffff7fb23ac in call_init (env=<optimized out>, argv=<optimized out>, argc=<optimized out>, l=<optimized out>) at dl-init.c:74
 #10 _dl_init (main_map=0x7ffff7ff11d0, argc=<optimized out>, argv=0x7ffffffff0b8, env=0x7ffffffff0c8) at dl-init.c:121
 #11 0x00007ffff7f9144c in _dl_start_user () from /opt/at14.0/lib64/ld64.so.2
-
 ```
 
-
-```
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcpu=power8' --copt="-O0" --copt="-g" \
---cache_test_results=no --test_output=all //tensorflow/core/kernels:eigen_benchmark_cpu_test
-```
+With `-mcpu=power8` over the same AT14.0 compiler, the binary runs properly. After some time analyzing both binary (power8 and power10), I realized that power8 binary never calls `~FileSystemRegistryImpl` (#4 from backtrace log).
 
 
 ### Rellocation Error
