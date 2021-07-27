@@ -181,7 +181,7 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 
 The big question is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
 
-### Rellocation Error with ld.gold
+### Relocation Error with ld.gold
 
 In Progress...
 
