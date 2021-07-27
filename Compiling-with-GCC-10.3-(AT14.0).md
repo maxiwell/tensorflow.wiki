@@ -40,7 +40,7 @@ Program received signal SIGSEGV, Segmentation fault.
 #11 0x00007ffff7f9144c in _dl_start_user () from /opt/at14.0/lib64/ld64.so.2
 ```
 
-With `-mcpu=power8` over the same AT14.0 compiler, the binary runs properly. After some time analyzing both binary (power8 and power10), I realized that power8 binary never calls `~FileSystemRegistryImpl` (#4 from backtrace log).
+With `-mcpu=power8` over the same AT14.0 compiler, the binary runs properly. After some time analyzing both binaries (power8 and power10), I realized that power8 binary never calls `~FileSystemRegistryImpl` (#4 from backtrace log). Then I break'ed the GDB execution in the `tensorflow/core/platform/env.cc:135` (#5 from backtrace log) to get where this destructor was being called.
 
 
 ### Rellocation Error
