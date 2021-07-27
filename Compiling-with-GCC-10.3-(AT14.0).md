@@ -1,6 +1,6 @@
 We have found two issues building Tensorflow with GCC 10.3 (AT14.0):
 1. Seg. Fault. when runs a unittest with `-mcpu=power10`
-2. Fail in the link phase using `ld.gold`
+2. Relocation Error in the link phase using `ld.gold`
 
 We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
@@ -179,9 +179,11 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 
 `-mno-pcrel` makes the `r9` owns the correct address after the `ld      r9,0(r30)` (like `power8`). 
 
-The question is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
+The big question is: **Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?**
 
-### Rellocation Error
+### Rellocation Error with ld.gold
+
+In Progress...
 
 
 
