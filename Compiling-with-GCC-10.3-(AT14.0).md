@@ -6,13 +6,13 @@ We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
 ### Seg. Fault. with mcpu=power10
 
-This issue we got adding `-mcpu=power10`. 
+We got this issue adding `-mcpu=power10`: 
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mcpu=power10' \
 --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
-It's built with no errors, but the execution returns Seg. Fault. I ran this binary with GDB to get the backtrace (`displaced-stepping off` is necessary here because AT14.0/gdb cannot disassemble all power10 instructions):
+It's built with no errors, but the execution returns Seg. Fault. I ran with GDB to get the backtrace (`displaced-stepping off` is necessary here because `AT14.0/bin/gdb` cannot disassemble all power10 instructions):
 ```
 /opt/at14.0/bin/gdb -q --args ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test
 Reading symbols from ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test...
@@ -41,9 +41,102 @@ Program received signal SIGSEGV, Segmentation fault.
 #11 0x00007ffff7f9144c in _dl_start_user () from /opt/at14.0/lib64/ld64.so.2
 ```
 
-With `-mcpu=power8` over the same AT14.0 compiler, the binary runs properly.
+This unittest runs without any errors with `-mcpu=power8` over the same AT14.0 compiler. So, what the power10 flag is doing wrong?
 
 After some time analyzing both binaries (power8 and power10), I realized that power8 binary never calls the destructor `~FileSystemRegistryImpl` (#4 from backtrace log). Then, I added a breakpoint in the `tensorflow/core/platform/env.cc:135` (#5 from backtrace log) to get the exact moment that the wrong path is taken.
+
+The `disas` outputs below show the `bctrl` instr that jumps to the destructor, in case of `power10`, and to `tensorflow::register_file_system::Register`, in case of `power8` (the right path).
+
+power10:
+```
+   0x00007ffff5bc36f0 <+0>:     mflr    r0
+   0x00007ffff5bc36f4 <+4>:     std     r0,16(r1)
+   0x00007ffff5bc36f8 <+8>:     std     r29,-24(r1)
+   0x00007ffff5bc36fc <+12>:    std     r30,-16(r1)
+   0x00007ffff5bc3700 <+16>:    std     r31,-8(r1)
+   0x00007ffff5bc3704 <+20>:    stdu    r1,-144(r1)
+   0x00007ffff5bc3708 <+24>:    mr      r31,r1
+   0x00007ffff5bc370c <+28>:    std     r3,56(r31)
+   0x00007ffff5bc3710 <+32>:    std     r4,48(r31)
+   0x00007ffff5bc3714 <+36>:    std     r5,40(r31)
+   0x00007ffff5bc3718 <+40>:    std     r6,32(r31)
+=> 0x00007ffff5bc371c <+44>:    ld      r9,-28688(r13)
+   0x00007ffff5bc3720 <+48>:    std     r9,104(r31)
+   0x00007ffff5bc3724 <+52>:    li      r9,0
+   0x00007ffff5bc3728 <+56>:    ld      r9,48(r31)
+   0x00007ffff5bc372c <+60>:    addi    r9,r9,8
+   0x00007ffff5bc3730 <+64>:    mr      r3,r9
+   0x00007ffff5bc3734 <+68>:    bl      0x7ffff63653c0 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
+   0x00007ffff5bc3738 <+72>:    mr      r30,r3
+   0x00007ffff5bc373c <+76>:    ld      r9,0(r30)
+   0x00007ffff5bc3740 <+80>:    addi    r9,r9,16
+   0x00007ffff5bc3744 <+84>:    ld      r29,0(r9)
+   0x00007ffff5bc3748 <+88>:    ld      r3,32(r31)
+   0x00007ffff5bc374c <+92>:    bl      0x7ffff6365400 <00000000.plt_call._ZSt4moveIRSt8functionIFPN10tensorflow10FileSystemEvEEEONSt16remove_referenceIT_E4typeEOS8_>
+   0x00007ffff5bc3750 <+96>:    mr      r10,r3
+   0x00007ffff5bc3754 <+100>:   addi    r9,r31,72
+   0x00007ffff5bc3758 <+104>:   mr      r4,r10
+   0x00007ffff5bc375c <+108>:   mr      r3,r9
+   0x00007ffff5bc3760 <+112>:   bl      0x7ffff6365420 <00000000.plt_call._ZNSt8functionIFPN10tensorflow10FileSystemEvEEC1EOS4_>
+   0x00007ffff5bc3764 <+116>:   ld      r9,56(r31)
+   0x00007ffff5bc3768 <+120>:   addi    r10,r31,72
+   0x00007ffff5bc376c <+124>:   mr      r6,r10
+   0x00007ffff5bc3770 <+128>:   ld      r5,40(r31)
+   0x00007ffff5bc3774 <+132>:   mr      r4,r30
+   0x00007ffff5bc3778 <+136>:   mr      r3,r9
+   0x00007ffff5bc377c <+140>:   mr      r12,r29
+   0x00007ffff5bc3780 <+144>:   mtctr   r12
+   0x00007ffff5bc3784 <+148>:   bctrl
+
+```
+
+Power8:
+```
+   0x00007ffff5a8f5e8 <+0>:     addis   r2,r12,502
+   0x00007ffff5a8f5ec <+4>:     addi    r2,r2,-30184
+   0x00007ffff5a8f5f0 <+8>:     mflr    r0
+   0x00007ffff5a8f5f4 <+12>:    std     r0,16(r1)
+   0x00007ffff5a8f5f8 <+16>:    std     r29,-24(r1)
+   0x00007ffff5a8f5fc <+20>:    std     r30,-16(r1)
+   0x00007ffff5a8f600 <+24>:    std     r31,-8(r1)
+   0x00007ffff5a8f604 <+28>:    stdu    r1,-144(r1)
+   0x00007ffff5a8f608 <+32>:    mr      r31,r1
+   0x00007ffff5a8f60c <+36>:    std     r2,24(r1)
+   0x00007ffff5a8f610 <+40>:    std     r3,56(r31)
+   0x00007ffff5a8f614 <+44>:    std     r4,48(r31)
+   0x00007ffff5a8f618 <+48>:    std     r5,40(r31)
+   0x00007ffff5a8f61c <+52>:    std     r6,32(r31)
+=> 0x00007ffff5a8f620 <+56>:    ld      r9,-28688(r13)
+   0x00007ffff5a8f624 <+60>:    std     r9,104(r31)
+   0x00007ffff5a8f628 <+64>:    li      r9,0
+   0x00007ffff5a8f62c <+68>:    ld      r9,48(r31)
+   0x00007ffff5a8f630 <+72>:    addi    r9,r9,8
+   0x00007ffff5a8f634 <+76>:    mr      r3,r9
+   0x00007ffff5a8f638 <+80>:    bl      0x7ffff5f94240 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
+   0x00007ffff5a8f63c <+84>:    ld      r2,24(r1)
+   0x00007ffff5a8f640 <+88>:    mr      r30,r3
+   0x00007ffff5a8f644 <+92>:    ld      r9,0(r30)
+   0x00007ffff5a8f648 <+96>:    addi    r9,r9,16
+   0x00007ffff5a8f64c <+100>:   ld      r29,0(r9)
+   0x00007ffff5a8f650 <+104>:   ld      r3,32(r31)
+   0x00007ffff5a8f654 <+108>:   bl      0x7ffff5f94280 <00000000.plt_call._ZSt4moveIRSt8functionIFPN10tensorflow10FileSystemEvEEEONSt16remove_referenceIT_E4typeEOS8_>
+   0x00007ffff5a8f658 <+112>:   ld      r2,24(r1)
+   0x00007ffff5a8f65c <+116>:   mr      r10,r3
+   0x00007ffff5a8f660 <+120>:   addi    r9,r31,72
+   0x00007ffff5a8f664 <+124>:   mr      r4,r10
+   0x00007ffff5a8f668 <+128>:   mr      r3,r9
+   0x00007ffff5a8f66c <+132>:   bl      0x7ffff5f942a0 <00000000.plt_call._ZNSt8functionIFPN10tensorflow10FileSystemEvEEC1EOS4_>
+   0x00007ffff5a8f670 <+136>:   ld      r2,24(r1)
+   0x00007ffff5a8f674 <+140>:   ld      r9,56(r31)
+   0x00007ffff5a8f678 <+144>:   addi    r10,r31,72
+   0x00007ffff5a8f67c <+148>:   mr      r6,r10
+   0x00007ffff5a8f680 <+152>:   ld      r5,40(r31)
+   0x00007ffff5a8f684 <+156>:   mr      r4,r30
+   0x00007ffff5a8f688 <+160>:   mr      r3,r9
+   0x00007ffff5a8f68c <+164>:   mr      r12,r29
+   0x00007ffff5a8f690 <+168>:   mtctr   r12
+   0x00007ffff5a8f694 <+172>:   bctrl
+```
 
 
 
