@@ -67,7 +67,7 @@ power10:
    0x00007ffff5bc372c <+60>:    addi    r9,r9,8          <- Add 8 to find the first attribute of the object: file_system_registry_
    0x00007ffff5bc3730 <+64>:    mr      r3,r9            <- move to first argument
    0x00007ffff5bc3734 <+68>:    bl      0x7ffff63653c0 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
-   0x00007ffff5bc3738 <+72>:    mr      r30,r3          <- return: 24 bytes more than $r3 before call
+   0x00007ffff5bc3738 <+72>:    mr      r30,r3          <- return: r3 has 24 bytes more than r3 before the call
    0x00007ffff5bc373c <+76>:    ld      r9,0(r30)
    0x00007ffff5bc3740 <+80>:    addi    r9,r9,16
    0x00007ffff5bc3744 <+84>:    ld      r29,0(r9)
@@ -114,7 +114,7 @@ Power8:
    0x00007ffff5a8f634 <+76>:    mr      r3,r9              <- move to first argument
    0x00007ffff5a8f638 <+80>:    bl      0x7ffff5f94240 <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
    0x00007ffff5a8f63c <+84>:    ld      r2,24(r1)
-   0x00007ffff5a8f640 <+88>:    mr      r30,r3             <- return: 24 bytes more than $r3 before call
+   0x00007ffff5a8f640 <+88>:    mr      r30,r3             <- return: r3 has 24 bytes more than r3 before the call
    0x00007ffff5a8f644 <+92>:    ld      r9,0(r30)
    0x00007ffff5a8f648 <+96>:    addi    r9,r9,16
    0x00007ffff5a8f64c <+100>:   ld      r29,0(r9)
