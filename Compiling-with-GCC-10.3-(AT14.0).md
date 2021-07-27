@@ -14,7 +14,7 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mc
 
 The binary is built without errors, but the execution return Seg. Fault.
 ```
-maxiwell@rain6p1:tensorflow$ /opt/at14.0/bin/gdb -q --args ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test
+$ /opt/at14.0/bin/gdb -q --args ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test
 Reading symbols from ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_benchmark_cpu_test...
 (gdb) r
 Starting program: .../eigen_benchmark_cpu_test 
