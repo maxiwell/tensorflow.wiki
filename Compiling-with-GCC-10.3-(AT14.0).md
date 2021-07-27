@@ -140,7 +140,9 @@ Power8:
 
 The value in `r12` comes from:
 ```
-mr      r30,r3
+bl      ... <00000000.plt_call._ZNKSt10unique_ptrIN10tensorflow18FileSystemRegistryESt14default_deleteIS1_EEptEv>
+
+mr      r30,r3      <- If we compare the r3 before and after the call, both power8 and power10 have 24 bytes more
 ld      r9,0(r30)
 addi    r9,r9,16
 ld      r29,0(r9)
