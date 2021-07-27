@@ -138,6 +138,35 @@ Power8:
    0x00007ffff5a8f694 <+172>:   bctrl
 ```
 
+The value in `r12` comes from:
+```
+mr      r30,r3
+ld      r9,0(r30)
+addi    r9,r9,16
+ld      r29,0(r9)
+mr      r12,r29
+```
+
+If we inspect the value from `r9` after the `ld      r9,0(r30)`, we got an address that points to a valid address, in `power8`, and to `0x0 0x0`, in `power10`. After the `addi`, the `power8` finds the right address to jump with `bctrl`, and the `power10` finds the wrong address of `~FileSystemRegistryImpl` function.
+
+Power10:
+```
+(gdb) x/2x $r9
+0x7ffff79ca4c8 <_ZTVN10tensorflow22FileSystemRegistryImplE>:    0x00000000      0x00000000
+(gdb) si
+(gdb) x/2x $r9
+0x7ffff79ca4d8 <_ZTVN10tensorflow22FileSystemRegistryImplE+16>: 0xf5bd2f00      0x00007fff
+
+```
+
+Power8:
+```
+(gdb) x/2x $r9
+0x7ffff79ba4d8 <_ZTVN10tensorflow22FileSystemRegistryImplE+16>: 0xf5aa0bd8      0x00007fff
+(gdb) si
+(gdb) x/2x $r9
+0x7ffff79ba4e8 <_ZTVN10tensorflow22FileSystemRegistryImplE+32>: 0xf5a8e878      0x00007fff
+```
 
 
 
