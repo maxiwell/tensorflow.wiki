@@ -202,7 +202,7 @@ We spent a lot of time searching for bad usage of R2 inside Tensorflow library a
 
 ### 2. Relocation Error with ld.gold
 
-In Progress...
+This is another kind of bug, where the link process fails with `gold` but runs ok with `bfd`. **Is this bug related to the size of Tensorflow library?** I don't know, I will add more information about it soon.
 
 
 
