@@ -172,7 +172,7 @@ Power8:
 
 * PC Rel
 
-If we compare both `disas` dump, it's easy to see the lack of `r2` manipulation in `power10`. It happens because `power10` has a feature called `pcrel` that calculates addresses without `r2` help (forgive me for the simplification). So, talking with Tulio about this (from toolchain team), he suggested adding `-mno-pcrel` option to check if anything was changed, and it **fixed the Seg. Fault!**
+If we compare both `disas` dump, it's easy to see the lack of `r2` manipulation in `power10`. It happens because `power10` has a feature called `pcrel` that calculates addresses without `r2` help (forgive me for the simplification). So, talking with Tulio about this (from toolchain team), he suggested the GCC option `-mno-pcrel` to avoid this feature, and look at that: **it fixed the Seg. Fault!**
 
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcpu=power10' \
