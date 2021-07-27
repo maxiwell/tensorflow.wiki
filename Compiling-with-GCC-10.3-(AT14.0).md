@@ -1,6 +1,6 @@
 We have found two issues building Tensorflow with GCC 10.3 (AT14.0):
-* A binary that got Seg. Fault. when runs;
-* A shared object that fails in the link phase.
+* Seg. Fault. when runs a unittest with `-mcpu=power10`
+* Fail in the link phase using `ld.gold`
 
 We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
