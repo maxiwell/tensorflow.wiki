@@ -8,8 +8,8 @@ We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
 This issue we got adding `-mcpu=power10`. 
 ```
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mcpu=power10' --copt="-O0" --copt="-g" \
---cache_test_results=no --test_output=all //tensorflow/core/kernels:eigen_benchmark_cpu_test
+CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mcpu=power10' \
+--copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
 The binary is built without errors, but the execution return Seg. Fault.
