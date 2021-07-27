@@ -6,7 +6,19 @@ We are using `-O0`, `-g`, and `-mcpu=power10` to build all scenarios
 
 ### 1. Seg. Fault. with mcpu=power10
 
-We got this issue adding `-mcpu=power10` to build the library `libtensorflow_framework.so` and the unittest `eigen_benchmark_cpu_test`. Tensorflow library is huge, with **551Mb**.
+We got this issue adding `-mcpu=power10` to build both the dynamic library `libtensorflow_framework.so` and the unittest `eigen_benchmark_cpu_test`. Tensorflow library is huge, with **551Mb**.
+
+#### TL;DR;
+
+* The Seg. Fault.  appears in the unittest execution (not in the build process)
+* It doesn't happen with `-mcpu=power10 -mno-pcrel` nor with `-mcpu=power8`
+* Our investigation didn't find any bad usage of R2 (PCREL) into Tensorflow library and unittest.
+* The size of Tensorflow dynamic library maybe is an important thing here
+* We couldn't reproduce this bug in a small scenario (maybe is it related to library size?)
+
+#### Investigation
+
+Bazel command to build the library and the unittest with `-mcpu=power10` flag:
 ```
 CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel build --jobs 24 --copt='-mcpu=power10' \
 --copt="-O0" --copt="-g" //tensorflow/core/kernels:eigen_benchmark_cpu_test
@@ -180,6 +192,8 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 ```
 
 `-mno-pcrel` did the address in `r9`  point to the correct address after the `ld      r9,0(r30)` (like `power8`).
+
+We spent a lot of time searching for bad usage of R2 inside Tensorflow library and inside unittest binary, but we didn't find anything suspicious. 
 
 #### **Some questions here:**
 * Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?
