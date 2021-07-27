@@ -20,12 +20,7 @@ Reading symbols from ./bazel-out/ppc-opt/bin/tensorflow/core/kernels/eigen_bench
 Starting program: .../eigen_benchmark_cpu_test 
 [Thread debugging using libthread_db enabled]
 Using host libthread_db library "/opt/at14.0/lib64/power10/libthread_db.so.1".
-
 Program received signal SIGSEGV, Segmentation fault.
-
-__memset_power8 () at ../sysdeps/powerpc/powerpc64/power8/memset.S:62
-62      ../sysdeps/powerpc/powerpc64/power8/memset.S: No such file or directory.
-
 (gdb) bt
 #0  __memset_power8 () at ../sysdeps/powerpc/powerpc64/power8/memset.S:62
 #1  0x00007ffff5bc9d84 in std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::unique_ptr<tensorflow::FileSystem, std::default_delete<tensorflow::FileSystem> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::unique_ptr<tensorflow::FileSystem, std::default_delete<tensorflow::FileSystem> > > >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::clear (this=0x7fffffffed08)
