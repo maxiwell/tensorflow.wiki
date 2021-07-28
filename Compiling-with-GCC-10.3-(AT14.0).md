@@ -15,6 +15,7 @@ We got this issue adding `-mcpu=power10` to build both the dynamic library `libt
 * Our investigation didn't find any bad usage of R2 (PCREL) into Tensorflow library and unittest.
 * The size of Tensorflow dynamic library maybe is an important thing here
 * We couldn't reproduce this bug in a small scenario (maybe is it related to library size?)
+* clang 12.0 (same machine) does not reproduce this bug, the unittest runs without Seg. Fault.
 
 #### Investigation
 
