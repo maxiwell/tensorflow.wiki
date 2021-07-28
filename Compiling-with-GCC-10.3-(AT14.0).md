@@ -183,7 +183,7 @@ Power8:
 0x7ffff79ba4e8 <_ZTVN10tensorflow22FileSystemRegistryImplE+32>: 0xf5a8e878      0x00007fff
 ```
 
-* PC Rel
+#### PC Rel
 
 If we compare both `disas` dump, it's easy to see the lack of `r2` manipulation in `power10`. It happens because `power10` has a feature called `pcrel` that calculates addresses without `r2` help (forgive me for the simplification). So, talking with Tulio about this (from toolchain team), he suggested the GCC option `-mno-pcrel` to avoid this feature, and look at that: **it fixed the Seg. Fault!**
 
@@ -196,7 +196,9 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ bazel test --jobs 24 --copt='-mcp
 
 We spent a lot of time searching for bad usage of R2 inside Tensorflow library and inside unittest binary, but we didn't find anything suspicious. 
 
-#### **Some questions here:**
+#### Clang 12.0
+
+#### Some questions here:
 * Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?
 * Is the bug in the loader that put a wrong address in `0(r30)`?
 
