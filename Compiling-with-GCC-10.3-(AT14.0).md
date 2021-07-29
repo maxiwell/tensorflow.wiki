@@ -198,6 +198,14 @@ We spent a lot of time searching for bad usage of R2 inside Tensorflow library a
 
 #### Clang 12.0
 
+I built this test with clang 12.0 to see what happens; I changed the `-fuse-ld` option because clang was using the ld program from `/usr/bin`, causing errors.
+```
+CC=/home/maxiwell/clang/bin/clang CXX=/home/maxiwell/clang/bin/clang bazel build --jobs 24 --copt='-mcpu=power10' \
+--copt="-O0" --copt="-g" --linkopt='-fuse-ld=/opt/at14.0/bin/ld.gold' //tensorflow/core/kernels:eigen_benchmark_cpu_test
+```
+
+The build finishes properly and the unittest ran without any errors.
+
 #### Some questions here:
 * Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?
 * Is the bug in the loader that put a wrong address in `0(r30)`?
