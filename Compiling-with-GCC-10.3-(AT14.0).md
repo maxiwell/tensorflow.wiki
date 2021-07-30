@@ -236,7 +236,7 @@ elf_dynamic_do_Rela (skip_ifunc=<optimized out>, lazy=<optimized out>, nrelative
 ```
 
 #### Some questions here:
-* Why R9 address points to 0x0000 0x0000 in power10 with PC Rel?
+* Why does R9 hold an address that points to 0x0000 0x0000 in power10 with PC Rel?
 * Is the bug in the loader that put a wrong address in `0(r30)`?
 
 
