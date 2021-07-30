@@ -208,15 +208,15 @@ The build finishes properly and the unittest ran without any errors.
 
 #### Watchpoint on the address with 0x0
 
-I added a watchpoint on the address stored by R9 after `ld      r9,0(r30)`. *Power10 with NO-PCREL* and *Power 8* (see below), have identical addresses in R9 after this load instruction.
+I added a watchpoint on the address stored by R9 after `ld      r9,0(r30)`. ***Power10 with NO-PCREL*** and ***Power 8*** have identical addresses in R9 after this load instruction (see below).
 
 * Power10
 
-Running the binary compiled with `-mcpu=power10`, this address is `0x7ffff79ba4d8` and has the value `0x00000000      0x00000000`. With  `watch *(void**)0x7ffff79ba4d8`, GDB didn't find anything that put `0x0` there. So, this address has `0x0` since the beginning of the execution. 
+Running the binary compiled with `-mcpu=power10`, the address on R9 is `0x7ffff79ca4c8` and it has the value `0x00000000      0x00000000`. With  `watch *(void**)0x7ffff79ca4c8`, GDB didn't find anything that put `0x0` there. So, this address has `0x0` since the beginning of the execution. 
 
 * Power10 with NO-PCREL
 
-Running the binary compiled with `-mcpu=power10 -mno-pcrel`, this address is `0x7ffff79ba4d8` and has the value `0x00007ffff5a91c94`. With `watch *(void**)0x7ffff79ba4d8`, GDB stopped into `elf_dynamic_do_Rela`:
+Running the binary compiled with `-mcpu=power10 -mno-pcrel`, the address on R9 is `0x7ffff79ba4d8` and it has the value `0x00007ffff5a91c94`. With `watch *(void**)0x7ffff79ba4d8`, GDB stopped into `elf_dynamic_do_Rela`:
 
 ```
 Old value = <unreadable>
@@ -227,7 +227,7 @@ elf_dynamic_do_Rela (skip_ifunc=<optimized out>, lazy=<optimized out>, nrelative
 
 * Power8
 
-Running the binary compiled with `-mcpu=power8`, this address is `0x7ffff79ba4d8` and has the value `0x7ffff5aa0d18`. With `watch *(void**)0x7ffff79ba4d8`, GDB stopped into `elf_dynamic_do_Rela`:
+Running the binary compiled with `-mcpu=power8`, the address on R9 is `0x7ffff79ba4d8` and it has the value `0x7ffff5aa0d18`. With `watch *(void**)0x7ffff79ba4d8`, GDB stopped into `elf_dynamic_do_Rela`:
 ```
 Old value = <unreadable>
 New value = (void *) 0x7ffff5aa0d18
