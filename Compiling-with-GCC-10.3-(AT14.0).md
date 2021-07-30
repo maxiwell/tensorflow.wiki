@@ -235,6 +235,19 @@ elf_dynamic_do_Rela (skip_ifunc=<optimized out>, lazy=<optimized out>, nrelative
 124     do-rel.h: No such file or directory.
 ```
 
+Backtrace after hit the watchpoint:
+
+```
+(gdb) bt
+#0  elf_dynamic_do_Rela (skip_ifunc=<optimized out>, lazy=<optimized out>, nrelative=<optimized out>, relsize=<optimized out>, reladdr=<optimized out>, map=<optimized out>) at do-rel.h:124
+#1  _dl_relocate_object (l=0x7ffff7ff3430, scope=0x7ffff7ff37b8, reloc_mode=<optimized out>, consider_profiling=<optimized out>) at dl-reloc.c:274
+#2  0x00007ffff7f95efc in dl_main (phdr=<optimized out>, phnum=<optimized out>, user_entry=<optimized out>, auxv=<optimized out>) at rtld.c:2345
+#3  0x00007ffff7fc2ea8 in _dl_sysdep_start (start_argptr=<optimized out>, dl_main=0x7ffff7f93440 <dl_main>) at ../elf/dl-sysdep.c:252
+#4  0x00007ffff7f924cc in _dl_start_final (arg=arg@entry=0x7ffffffff030, info=info@entry=0x7fffffffea80) at rtld.c:506
+#5  0x00007ffff7f92844 in _dl_start (arg=0x7ffffffff030) at rtld.c:601
+#6  0x00007ffff7f913f8 in _start () from /opt/at14.0/lib64/ld64.so.2
+```
+
 #### Some questions here:
 * Why does R9 hold an address that points to 0x0000 0x0000 in power10 with PC Rel?
 * Is the bug in the loader that put a wrong address in `0(r30)`?
