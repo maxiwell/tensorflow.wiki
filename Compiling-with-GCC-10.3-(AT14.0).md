@@ -206,7 +206,7 @@ CC=/home/maxiwell/clang/bin/clang CXX=/home/maxiwell/clang/bin/clang bazel build
 
 The build finishes properly and the unittest ran without any errors.
 
-#### Watch on address with 0x0 0x0
+#### Watchpoint on the address with 0x0
 
 I added a watchpoint on the address stored by R9 after `ld      r9,0(r30)`. *Power10 with NO-PCREL* and *Power 8* (see below), have identical addresses in R9 after this load instruction.
 
