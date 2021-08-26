@@ -1,7 +1,7 @@
 ## Install Bazel in your home
 
 ```
-wget https://oplab9.parqtec.unicamp.br/pub/ppc64el/bazel/ubuntu_18.04/bazel_bin_ppc64le_3.7.2 -O bazel
+curl https://oplab9.parqtec.unicamp.br/pub/ppc64el/bazel/ubuntu_18.04/bazel_bin_ppc64le_3.7.2 --output bazel --insecure
 chmod +x bazel && mv bazel ~/.local/bin/
 ```
 
