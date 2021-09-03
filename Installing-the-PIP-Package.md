@@ -19,7 +19,9 @@ PIP will install some libs that use the `xlocale.h`, but it was [removed in glib
 
 ```bash
 sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
-pip3 install --prefer-binary /tmp/tensorflow_pkg/tensorflow-2.5.1-cp36-cp36m-linux_ppc64le.whl
+
+pip install --upgrade pip
+pip install --prefer-binary /tmp/tensorflow_pkg/tensorflow-2.5.1-cp36-cp36m-linux_ppc64le.whl
 ```
 
 ## Write a Python program
