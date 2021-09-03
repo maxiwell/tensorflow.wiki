@@ -15,9 +15,9 @@ source ~/.venv/tensorflow/bin/activate
 ```
 ## Install PIP Package
 
+PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27)
+
 ```bash
-# It's necessary because pip will install some libs that uses the xlocale.h, but it was remove after glibc 2.26
-# https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
 sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
 
 pip3 install --prefer-binary /tmp/tensorflow_pkg/tensorflow-2.5.1-cp36-cp36m-linux_ppc64le.whl
