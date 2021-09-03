@@ -7,13 +7,13 @@ python3 -m venv ~/.venv/tensorflow
 source ~/.venv/tensorflow/bin/activate
 ```
 
-## Generating PIP package
+## Generating the PIP package
 
 ```bash
 # from TF source dir after building the //tensorflow/tools/pip_package:build_pip_package
 ./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_pkg
 ```
-## Install PIP Package
+## Installing the PIP Package
 
 PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27). So, I made a symlink to solve this issue.
 
