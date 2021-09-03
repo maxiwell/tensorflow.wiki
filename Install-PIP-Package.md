@@ -1,4 +1,4 @@
-After building the Tensorflow, you can generate and install the `pip` package in a Python VENV
+After building the Tensorflow, you can generate and install the `pip` package in a Python VENV. I used the Tensorflow `v2.5.1` in this test.
 
 ## Python VENV
 
@@ -15,11 +15,10 @@ source ~/.venv/tensorflow/bin/activate
 ```
 ## Install PIP Package
 
-PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27)
+PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27). So, I made a symlink to solve this issue.
 
 ```bash
 sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
-
 pip3 install --prefer-binary /tmp/tensorflow_pkg/tensorflow-2.5.1-cp36-cp36m-linux_ppc64le.whl
 ```
 
