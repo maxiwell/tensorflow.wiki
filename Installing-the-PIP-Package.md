@@ -52,7 +52,7 @@ c = tf.matmul(a, b)
 print(c)
 ```
 
-And running:
+Running:
 
 ```bash
 (tensorflow) maxiwell@rain6p1:tensorflow$ python3 matmul.py
