@@ -1,6 +1,6 @@
-## Preparing your environment
+# Preparing your environment
 
-* Install Bazel
+## Install Bazel
 
 ```bash
 curl https://oplab9.parqtec.unicamp.br/pub/ppc64el/bazel/ubuntu_18.04/bazel_bin_ppc64le_3.7.2 --output bazel --insecure
@@ -14,7 +14,7 @@ bazel --help
 
 If this command doesn't work, check if your PATH has the `$HOME/.local/bin` path and if `java` is properly installed.
 
-* Python requirements:
+## Python requirements:
 
 Here we have a problem. The libc from AT14.0 is newer than libc from RHEL 8.4 system and all objects built with AT14.0 will use the libc from AT14.0.
 
@@ -46,7 +46,9 @@ I tried many workarounds here:
 LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH ... bazel build ...
 ```
 
-All these attempts failed. So I tried to wrapper the python call to use the dynamic linker from AT14.0 and it worked.
+**All these attempts failed.**
+
+As my last breath, I tried to wrapper the python call to use the dynamic linker from AT14.0 and... **IT WORKED**.
 
 ```bash
 cat > $HOME/.local/bin/python <<EOL                                                                                                                                     
@@ -57,13 +59,15 @@ EOL
 chmod +x $HOME/.local/bin/python
 ```
 
-Checking the python wrapper:
+Check if the python wrap is called properly:
 ```bash
 $ which python
 ~/.local/bin/python
+
+$ python --version
 ```
 
-Now we just to need install some python dependencies:
+Now we just to need to install some python dependencies:
 
 ```bash
 pip3 install -U --user Cython
