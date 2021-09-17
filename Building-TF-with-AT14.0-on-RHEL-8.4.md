@@ -48,7 +48,7 @@ LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH 
 
 **All these attempts failed.**
 
-As my last breath, I tried to wrapper the python call to use the dynamic linker from AT14.0 and... **IT WORKED**.
+As my last breath, I tried to wrap the python call to use the dynamic linker from AT14.0 and... **IT WORKED**.
 
 ```bash
 cat > $HOME/.local/bin/python <<EOL
