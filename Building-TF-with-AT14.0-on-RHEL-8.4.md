@@ -37,13 +37,13 @@ I tried many workarounds here:
 
 * forcing TF to use only libc 2.32: 
 ```bash
-... bazel build ... --linkopt='-Wl,--rpath=/opt/at14.0/lib64' --linkopt='-Wl,--dynamic-linker=/opt/at14.0/lib64/ld64.so.2'
+--linkopt='-Wl,--rpath=/opt/at14.0/lib64' --linkopt='-Wl,--dynamic-linker=/opt/at14.0/lib64/ld64.so.2'
 ```
 
 * set LD_LIBRARY_PATH before call the bazel: 
 
 ```bash
-LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH ... bazel build ...
+LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH ... bazel build
 ```
 
 **All these attempts failed.**
