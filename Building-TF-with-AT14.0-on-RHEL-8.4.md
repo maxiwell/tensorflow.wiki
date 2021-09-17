@@ -59,7 +59,7 @@ EOL
 chmod +x $HOME/.local/bin/python
 ```
 
-Check if the our wrapper is working:
+Check if the wrapper is working:
 ```bash
 $ which python
 ~/.local/bin/python
