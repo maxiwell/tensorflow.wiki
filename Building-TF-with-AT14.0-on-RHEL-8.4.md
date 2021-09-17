@@ -74,7 +74,7 @@ pip3 install -U --user Cython
 pip3 install -U --user pip numpy wheel keras_preprocessing
 ```
 
-## Building Tensorflow
+# Building Tensorflow
 
 ```bash
 # Clone the project
@@ -91,7 +91,7 @@ CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
 bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
 ```
 
-## Installing Tensorflow in a Python VENV
+# Installing Tensorflow in a Python VENV
 
 ```bash
 # Creating the Python VENV
@@ -156,5 +156,5 @@ tf.Tensor(
  [139 154]], shape=(2, 2), dtype=int32)
 ``` 
 
-## References:
+# References:
 * https://www.tensorflow.org/install/source
