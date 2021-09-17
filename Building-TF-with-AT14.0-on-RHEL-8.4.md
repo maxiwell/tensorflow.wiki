@@ -29,18 +29,18 @@ GNU C Library (GNU libc) stable release version 2.32.
 At some point in the compilation process, TF calls python to generate some API files and we got the error `FAIL (ImportError: /lib64/libc.so.6: version 'GLIBC_2.32' not found)` because python is using the libc 2.28 and all TF objects were built with libc 2.32.
 
 I tried many workarounds here:
-* forcing TF to use only libc 2.28:
+* Forcing TF to use only libc 2.28:
 
 ```bash
 --linkopt='-Wl,--rpath=/lib64' --linkopt='-Wl,--dynamic-linker=/lib64/ld64.so.2'
 ```
 
-* forcing TF to use only libc 2.32: 
+* Forcing TF to use only libc 2.32: 
 ```bash
 --linkopt='-Wl,--rpath=/opt/at14.0/lib64' --linkopt='-Wl,--dynamic-linker=/opt/at14.0/lib64/ld64.so.2'
 ```
 
-* set LD_LIBRARY_PATH before call the bazel: 
+* Calling bazel with `LD_LIBRARY_PATH`
 
 ```bash
 LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH ... bazel build
