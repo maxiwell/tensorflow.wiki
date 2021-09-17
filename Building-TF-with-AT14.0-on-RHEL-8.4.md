@@ -26,7 +26,7 @@ $ ./at14.0/lib64/libc.so.6 --version
 GNU C Library (GNU libc) stable release version 2.32.
 ```
 
-At some point in the compilation process, TF calls python to generate API and we got the error `FAIL (ImportError: /lib64/libc.so.6: version `GLIBC_2.32' not found)` because python is using the libc 2.28 and all TF objects were built with libc 2.32.
+At some point in the compilation process, TF calls python to generate some API files and we got the error `FAIL (ImportError: /lib64/libc.so.6: version 'GLIBC_2.32' not found)` because python is using the libc 2.28 and all TF objects were built with libc 2.32.
 
 I tried many workarounds here:
 * forcing TF to use only libc 2.28:
