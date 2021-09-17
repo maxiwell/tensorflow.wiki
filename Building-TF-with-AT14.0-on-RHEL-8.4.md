@@ -51,9 +51,9 @@ LD_LIBRARY_PATH=/opt/at14.0/lib64/:$LD_LIBRARY_PATH PATH=/opt/at14.0/bin/:$PATH 
 As my last breath, I tried to wrapper the python call to use the dynamic linker from AT14.0 and... **IT WORKED**.
 
 ```bash
-cat > $HOME/.local/bin/python <<EOL                                                                                                                                     
+cat > $HOME/.local/bin/python <<EOL
 #!/bin/bash
-/opt/at14.0/lib64/ld64.so.2 --library-path /opt/at14.0/lib64 /usr/bin/python3 "\$@"                                                                                                           
+/opt/at14.0/lib64/ld64.so.2 --library-path /opt/at14.0/lib64 /usr/bin/python3 "\$@"
 EOL
 
 chmod +x $HOME/.local/bin/python
