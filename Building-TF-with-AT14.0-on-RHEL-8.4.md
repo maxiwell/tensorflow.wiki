@@ -67,7 +67,7 @@ $ which python
 $ python --version
 ```
 
-Now we just to need to install some python dependencies:
+Now, just install some python dependencies:
 
 ```bash
 pip3 install -U --user Cython
@@ -85,10 +85,22 @@ git checkout v2.6.0
 
 # Creating the .tf_configure.bazelrc file (easy path: press Enter for all questions)
 ./configure
+```
 
-# Building (change CC and CXX if you are using another compiler)
-CC=/opt/at14.0/bin/gcc CXX=/opt/at14.0/bin/g++ BAZEL_LINKLIBS=-l%:libstdc++.a \
-bazel build --jobs 8 //tensorflow/tools/pip_package:build_pip_package
+Before calling the bazel to build TF, it's important to explain some options:
+* `PATH, CC and CXX:` environment variables to set the compiler version
+* `TF_SYSTEM_LIBS`: list of third party dependencies that should use the system version instead; it's a workaround to build TF when the gold linker doesn't have the [Modra's patch](https://sourceware.org/pipermail/binutils/2021-August/117731.html) to fix relocation overflow (AT15-RC3 and newer have this patch).
+* `PYTHON_BIN_PATH` and `--python_path`: set our python wrapper
+
+```bash
+PATH=/opt/at14.0/bin/:$PATH   \
+CC=/opt/at14.0/bin/gcc        \
+CXX=/opt/at14.0/bin/g++       \
+bazel build --jobs 48         \
+   --action_env TF_SYSTEM_LIBS="org_sqlite"                \
+   --action_env PYTHON_BIN_PATH="$HOME/.local/bin/python"  \
+   --python_path="$HOME/.local/bin/python"                 \
+   //tensorflow/tools/pip_package:build_pip_package
 ```
 
 # Installing Tensorflow in a Python VENV
