@@ -39,8 +39,8 @@ git clone https://github.com/tensorflow/tensorflow && cd tensorflow
 # Use the v2.6.0 version
 git checkout v2.6.0
 
-# Creating the .tf_configure.bazelrc file (easy path: press Enter for all questions but the first one)
-# IMPORTANT: it's necessary to set /opt/at15.0/bin/python3 in the first question
+# Creating the .tf_configure.bazelrc file (easy path: press Enter for all questions)
+# IMPORTANT: you need to have the 'build-tf' venv activated
 ./configure
 
 # Building
