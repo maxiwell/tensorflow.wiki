@@ -21,12 +21,12 @@ Creating a virtual environment just to build Tensorflow.
 ```bash
 /opt/at15.0/bin/python3 -m venv ~/.venv/build-tf
 source ~/.venv/build-tf/bin/activate
-pip install --upgrade pip
 ```
 
 Just calling 'pip install' returns a lot of errors because some binaries are not found, like `powerpc64le-linux-gnu-ar`. So, to work around it, we can append the AT15 path on PATH.
 
 ```bash
+PATH=/opt/at15.0/bin/:$PATH pip install --upgrade pip
 PATH=/opt/at15.0/bin/:$PATH pip install --prefer-binary Cython wheel keras_preprocessing numpy~=1.19.5 
 ```
 
