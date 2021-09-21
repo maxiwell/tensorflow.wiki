@@ -57,7 +57,7 @@ bazel build --jobs 48 //tensorflow/tools/pip_package:build_pip_package
 
 * Fix some issues on RHEL 8.4
 
-PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27). So, I made a symlink to workaround it.
+PIP will install some libs that use the `xlocale.h`, but it was [removed in glibc 2.26](https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27). So, I made a symlink to work around it.
 
 ```bash
 sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
