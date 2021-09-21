@@ -16,7 +16,7 @@ If this command doesn't work, check if your PATH has the `$HOME/.local/bin` path
 
 ## Python requirements:
 
-Creating a virtual environment just to build Tensorflow.
+Creating a virtual environment to build Tensorflow.
 
 ```bash
 /opt/at15.0/bin/python3 -m venv ~/.venv/build-tf
