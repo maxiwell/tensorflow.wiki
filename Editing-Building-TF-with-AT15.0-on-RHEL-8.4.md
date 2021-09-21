@@ -48,16 +48,12 @@ PATH=/opt/at15.0/bin/:$PATH \
 CC=/opt/at15.0/bin/gcc      \
 CXX=/opt/at15.0/bin/g++     \
 bazel build --jobs 48 //tensorflow/tools/pip_package:build_pip_package
+
+# Creating the PIP Package 
+./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_pkg
 ```
 
 # Installing Tensorflow in new Python VENV
-
-* Creating the PIP Package to install Tensorflow
-
-```bash
-# from TF source dir after building the //tensorflow/tools/pip_package:build_pip_package
-./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_pkg
-```
 
 * Fix some issues on RHEL 8.4
 
