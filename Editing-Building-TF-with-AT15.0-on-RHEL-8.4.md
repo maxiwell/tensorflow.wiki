@@ -16,11 +16,11 @@ If this command doesn't work, check if your PATH has the `$HOME/.local/bin` path
 
 ## Python requirements:
 
-Creating a virtual environment to build Tensorflow.
+Creating a virtual environment
 
 ```bash
-/opt/at15.0/bin/python3 -m venv ~/.venv/build-tf
-source ~/.venv/build-tf/bin/activate
+/opt/at15.0/bin/python3 -m venv ~/.venv/tensorflow
+source ~/.venv/tensorflow/bin/activate
 ```
 
 Just calling 'pip install' returns a lot of errors because some binaries are not found, like `powerpc64le-linux-gnu-ar`. So, to work around it, we can append the AT15 path on PATH.
@@ -40,7 +40,7 @@ git clone https://github.com/tensorflow/tensorflow && cd tensorflow
 git checkout v2.6.0
 
 # Creating the .tf_configure.bazelrc file (easy path: press Enter for all questions)
-# IMPORTANT: you need to have the 'build-tf' venv activated
+# IMPORTANT: Be sure you have the 'tensorflow' venv activated
 ./configure
 
 # Building
@@ -53,7 +53,7 @@ bazel build --jobs 48 //tensorflow/tools/pip_package:build_pip_package
 ./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_pkg
 ```
 
-# Installing Tensorflow in new Python VENV
+# Installing Tensorflow
 
 * Fix some issues on RHEL 8.4
 
@@ -66,9 +66,7 @@ sudo ln -s /usr/include/locale.h /usr/include/xlocale.h
 * Installing PIP package
 
 ```bash
-/opt/at15.0/bin/python3 -m venv ~/.venv/tensorflow
-source ~/.venv/tensorflow/bin/activate
-pip install --upgrade pip
+# IMPORTANT: Be sure you have the 'tensorflow' venv activated
 PATH=/opt/at15.0/bin/:$PATH pip install --prefer-binary /tmp/tensorflow_pkg/tensorflow-2.6.0-cp39-cp39-linux_ppc64le.whl
 ```
 
