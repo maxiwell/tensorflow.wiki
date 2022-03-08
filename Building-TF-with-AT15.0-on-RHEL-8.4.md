@@ -105,7 +105,7 @@ tf.Tensor(
  [139 154]], shape=(2, 2), dtype=int32)
 ``` 
 
-You can use `perf` to check if a set of instructions were executed. The perf below shows all MMA Instructions that were used by `matmul.py` execution.
+You can use `perf` to check if a set of instructions were executed. The perf below shows all MMA Instructions that were used by `matmul.py` execution. 
 
 ```bash
 (tensorflow) $ perf record python3 matmul.py
@@ -124,6 +124,8 @@ You can use `perf` to check if a set of instructions were executed. The perf bel
     0.00 :   59a08e0:        xvf64gerpp a3,vs40,vs19
 ...
 ```
+
+PS: `perf` uses `objdump` to disassembly the instructions and only `objdump 2.35+` can understand MMA instructions. That's why I put the PATH before `perf`, to use the right  `objdump` version instead of the system one.
 
 # References:
 * https://www.tensorflow.org/install/source
