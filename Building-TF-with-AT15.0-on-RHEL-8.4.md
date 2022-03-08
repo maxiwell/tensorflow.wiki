@@ -105,5 +105,25 @@ tf.Tensor(
  [139 154]], shape=(2, 2), dtype=int32)
 ``` 
 
+You can use `perf` to check if a set of instructions were executed:
+
+```bash
+(tensorflow) $ perf record python3 matmul.py
+(tensorflow) $ PATH=/opt/at15.0/bin/:$PATH perf annotate -i perf.data | grep -E 'xxmf|xxmt|xxsetaccz|xvf|pmxvf|xvbf|pmxvbf|xvi|pmxvi'
+  100.00 :   59a0750:        xxsetaccz a2           
+    0.00 :   59a0754:        xxsetaccz a1                                                                                                                                                     
+    0.00 :   59a0768:        xxsetaccz a0           
+    0.00 :   59a076c:        xxsetaccz a3                                                                                                                                                     
+    0.00 :   59a0780:        xxsetaccz a5
+    0.00 :   59a0794:        xxsetaccz a6
+    0.00 :   59a07bc:        xxsetaccz a7
+    0.00 :   59a08a8:        xvf64gerpp a2,vs40,vs19
+    0.00 :   59a08c8:        xvf64gerpp a2,vs42,vs19
+    0.00 :   59a08d0:        xvf64gerpp a2,vs44,vs19
+    0.00 :   59a08d8:        xvf64gerpp a2,vs32,vs19
+    0.00 :   59a08e0:        xvf64gerpp a3,vs40,vs19
+...
+```
+
 # References:
 * https://www.tensorflow.org/install/source
