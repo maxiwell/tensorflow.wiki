@@ -105,7 +105,7 @@ tf.Tensor(
  [139 154]], shape=(2, 2), dtype=int32)
 ``` 
 
-You can use `perf` to check if a set of instructions were executed:
+You can use `perf` to check if a set of instructions were executed. The perf below shows us if the `matmul.py` execution has used MMA instructions.
 
 ```bash
 (tensorflow) $ perf record python3 matmul.py
