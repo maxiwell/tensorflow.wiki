@@ -125,7 +125,7 @@ You can use `perf` to check if a set of instructions were executed. The perf bel
 ...
 ```
 
-PS: `perf` uses `objdump` to disassembly the instructions and only `objdump 2.35+` can understand MMA instructions. That's why I put the PATH before `perf`, to use the right  `objdump` version instead of the system one.
+PS: `perf` uses `objdump` to disassembly the instructions and only `objdump 2.35+` can understand MMA instructions. That's why I put the PATH before `perf` (to use the right  `objdump` version instead of the system one).
 
 # References:
 * https://www.tensorflow.org/install/source
