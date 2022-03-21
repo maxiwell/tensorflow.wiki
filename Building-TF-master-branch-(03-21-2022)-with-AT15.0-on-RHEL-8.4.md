@@ -75,6 +75,12 @@ PATH=/opt/at15.0/bin/:$PATH \
 CC=/opt/at15.0/bin/gcc      \
 CXX=/opt/at15.0/bin/g++     \
 bazel build --jobs 48 //tensorflow/core/kernels:eigen_benchmark_cpu_test
+
+# Running all convolution tests:
+./bazel-bin/tensorflow/core/kernels/eigen_benchmark_cpu_test --benchmark_filter=_
+
+# Running a specific test:
+./bazel-bin/tensorflow/core/kernels/eigen_benchmark_cpu_test --benchmark_filter="SpatialConvolution, 4, 32, 56, 56, 64, 192, 3, 3"
 ```
 
 # References:
