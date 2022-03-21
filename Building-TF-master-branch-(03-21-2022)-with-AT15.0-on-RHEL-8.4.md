@@ -34,7 +34,7 @@ Just calling 'pip install' returns a lot of errors because some binaries are not
 
 ```bash
 PATH=/opt/at15.0/bin/:$PATH pip install --upgrade pip
-PATH=/opt/at15.0/bin/:$PATH pip install --prefer-binary Cython wheel keras_preprocessing numpy~=1.19.5 
+PATH=/opt/at15.0/bin/:$PATH pip install --prefer-binary Cython wheel keras_preprocessing numpy~=1.19.5 packaging
 ```
 
 # Cloning Tensorflow
