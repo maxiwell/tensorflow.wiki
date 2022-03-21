@@ -37,7 +37,7 @@ PATH=/opt/at15.0/bin/:$PATH pip install --upgrade pip
 PATH=/opt/at15.0/bin/:$PATH pip install --prefer-binary Cython wheel keras_preprocessing numpy~=1.19.5 
 ```
 
-# Cloning Tensorflow:
+# Cloning Tensorflow
 
 ```bash
 # Clone the project
@@ -48,7 +48,7 @@ git clone https://github.com/tensorflow/tensorflow && cd tensorflow
 ./configure
 ```
 
-# Building Tensorflow:
+# Building Tensorflow
 
 ### PIP Package:
 ```bash
@@ -59,7 +59,7 @@ CXX=/opt/at15.0/bin/g++     \
 bazel build --jobs 48 --define tflite_with_xnnpack=false //tensorflow/tools/pip_package:build_pip_package
 ```
 
-### All core/kernels tests:
+### All core/kernels tests
 ```bash
 # Building and running all core/kernels tests:
 PATH=/opt/at15.0/bin/:$PATH \
@@ -71,7 +71,10 @@ bazel test --jobs 48 --test_output=all --cache_test_results=no //tensorflow/core
 ### Eigen convolution benchmarks:
 ```bash
 # Building and running eigen_benchmark_cpu_test:
-CC=/opt/at15.0/bin/gcc CXX=/opt/at15.0/bin/g++ bazel build --jobs 48 //tensorflow/core/kernels:eigen_benchmark_cpu_test
+PATH=/opt/at15.0/bin/:$PATH \
+CC=/opt/at15.0/bin/gcc      \
+CXX=/opt/at15.0/bin/g++     \
+bazel build --jobs 48 //tensorflow/core/kernels:eigen_benchmark_cpu_test
 ```
 
 # References:
