@@ -1,22 +1,22 @@
 # Preparing your environment
 
-## Install Bazel 5.0
+## Install Bazel 5.1
 
 ```bash
 # Just to avoid some mistakes
 $ ln -s /usr/bin/python3 ~/.local/bin/python
 
-$ mkdir -p ~/devel/bazel5 && cd ~/devel/bazel5
-$ wget https://releases.bazel.build/5.0.0/release/bazel-5.0.0-dist.zip
-$ unzip bazel-5.0.0-dist.zip
+$ mkdir -p ~/devel/bazel51 && cd ~/devel/bazel51
+$ wget https://releases.bazel.build/5.1.0/release/bazel-5.1.0-dist.zip
+$ unzip bazel-5.1.0-dist.zip
 $ ./compile.sh
-$ ln -s ~/devel/bazel5/output/bazel ~/.local/bin/bazel
+$ ln -s ~/devel/bazel51/output/bazel ~/.local/bin/bazel
 ```
 
 Check bazel:
 ```bash
 $ bazel --version
-bazel 5.0.0- (@non-git)
+bazel 5.1.0- (@non-git)
 ```
 
 If this command doesn't work, check if your PATH has the `$HOME/.local/bin` path and if `java` is properly installed.
